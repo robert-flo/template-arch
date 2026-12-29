@@ -1,4 +1,4 @@
-# Atajos del hijo -arch: lo manda robert-flo/pj-template-arch (plantillas/hijo/Makefile); no lo
+# Atajos del hijo -arch: lo manda robert-flo/template-arch (plantillas/hijo/Makefile); no lo
 # edites en el hijo (./pa regenera). Modelo ravn-webapps-arch: make all en una pasada.
 .DEFAULT_GOAL := help
 

@@ -88,7 +88,7 @@ fi
 
 # 2. clasificación completa, offline (los clones fallan: la deriva cuenta "?" y no estorba)
 export GH_TOKEN="t"
-export GH_STUB_ARCH_REPOS="ok-arch sin-gpg-arch sin-repo-arch dormido-arch pj-template-arch extra-arch"
+export GH_STUB_ARCH_REPOS="ok-arch sin-gpg-arch sin-repo-arch dormido-arch template-arch extra-arch"
 export GH_STUB_SECRETS_ROBERT_FLO_OK_ARCH="PJ_TEMPLATE_TOKEN"
 export GH_STUB_SECRETS_ROBERT_FLO_SIN_GPG_ARCH="OTRO_SECRETO"
 export GH_STUB_MISSING_REPOS="robert-flo/sin-repo-arch"
@@ -103,16 +103,16 @@ for esperado in \
   'extra-arch` es un repo -arch que no está en family.yml' ; do
   grep -qF "$esperado" <<<"$out" && ok "clasifica: $esperado" || mal "no apareció: $esperado"
 done
-grep -qF '\`pj-template-arch\`' <<<"$out" && mal "la plantilla propia quedó clasificada" || ok "la plantilla propia no se marca sin registrar"
+grep -qF '\`template-arch\`' <<<"$out" && mal "la plantilla propia quedó clasificada" || ok "la plantilla propia no se marca sin registrar"
 GITHUB_STEP_SUMMARY="$tmp/summary.md" correr "$tmp/log2.log" >/dev/null 2>&1
 grep -q '## Familia -arch' "$tmp/summary.md" && grep -q 'Pendientes de migrar' "$tmp/summary.md" \
   && ok "el resumen llega a GITHUB_STEP_SUMMARY" || mal "GITHUB_STEP_SUMMARY sin resumen"
 
 # 3. el issue único se abre con el título exacto y el cuerpo lleva los estados
-export GITHUB_REPOSITORY="robert-flo/pj-template-arch"
+export GITHUB_REPOSITORY="robert-flo/template-arch"
 export GH_STUB_BODY_OUT="$tmp/body.md"
 correr "$tmp/log-crear.log" >/dev/null 2>&1
-grep -qF 'issue create -R robert-flo/pj-template-arch --title hijos sin registrar o sin secret' "$tmp/log-crear.log" \
+grep -qF 'issue create -R robert-flo/template-arch --title hijos sin registrar o sin secret' "$tmp/log-crear.log" \
   && ok "abre el issue único con el título exacto" || mal "no abrió el issue: $(grep 'issue create' "$tmp/log-crear.log" || echo nada)"
 grep -q 'extra-arch' "$tmp/body.md" && grep -q 'Pendientes de migrar' "$tmp/body.md" \
   && ok "el cuerpo del issue lleva problemas y pendientes" || mal "el cuerpo del issue está incompleto"
@@ -132,7 +132,7 @@ grep -q 'issue create' "$tmp/log-titulo-mal.log" && ! grep -q 'issue edit' "$tmp
 limpio="$tmp/limpio-arch"
 armar_hijo "$limpio" >/dev/null || { echo "FALLA el fixture limpio no se armó"; exit 1; }
 export GH_STUB_CLONE_SRC="$limpio"
-export GH_STUB_ARCH_REPOS="ok-arch pj-template-arch"
+export GH_STUB_ARCH_REPOS="ok-arch template-arch"
 export GH_STUB_SECRETS_ROBERT_FLO_OK_ARCH="PJ_TEMPLATE_TOKEN"
 unset GH_STUB_MISSING_REPOS GH_STUB_BODY_OUT
 printf 'hijos:\n  - repo: robert-flo/ok-arch\n    activo: true\n' > "$tmp/fam-ok.yml"

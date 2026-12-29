@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/robert-flo/pj-template-arch/schema/paquete.schema.json",
+  "$id": "https://github.com/robert-flo/template-arch/schema/paquete.schema.json",
   "title": "paquete.yml de un hijo -arch de pj-template-arch",
   "type": "object",
   "additionalProperties": false,
@@ -29,7 +29,7 @@
     "template_ref": {
       "type": "string",
       "pattern": "^[0-9a-f]{40}$",
-      "description": "SHA completo de robert-flo/pj-template-arch que usa este hijo (modo dependencia)."
+      "description": "SHA completo de robert-flo/template-arch que usa este hijo (modo dependencia)."
     },
     "extras": {
       "type": "array",

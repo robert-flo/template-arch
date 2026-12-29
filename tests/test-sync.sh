@@ -59,7 +59,7 @@ if out="$(bash "$T/scripts/notify-children.sh" --dry-run "$tpl_sha" main)"; then
   n="$(printf '%s' "$out" | grep -c 'dormido (activo: false)')"
   [ "$n" -eq 2 ] && grep -q "Resumen: 12 hijos, 10 activos, 2 dormidos" <<< "$out" \
     && grep -qF "ravn-webapps-arch: despacharía pj-template-sync" <<< "$out" \
-    && grep -qF "ravn-trio-arch: despacharía pj-template-sync" <<< "$out" \
+    && grep -qF "aur-trio-arch: despacharía pj-template-sync" <<< "$out" \
     && grep -qF "ravn-git-bare-clone-arch: despacharía pj-template-sync" <<< "$out" \
     && grep -qF "ravn-sessionizer-arch: despacharía pj-template-sync" <<< "$out" \
     && grep -qF "ravn-home-niri-arch: despacharía pj-template-sync" <<< "$out" \
@@ -186,7 +186,7 @@ else
 fi
 
 # ---- los workflows y el caller quedan bien atados ----
-grep -qF 'uses: robert-flo/pj-template-arch/.github/workflows/pj-sync.yml@main' "$T/plantillas/hijo/pj-template.yml" \
+grep -qF 'uses: robert-flo/template-arch/.github/workflows/pj-sync.yml@main' "$T/plantillas/hijo/pj-template.yml" \
   && ok "el caller llama al pj-sync real de la plantilla" || mal "el caller no llama a pj-sync.yml@main"
 grep -qF 'types: [pj-template-sync]' "$T/plantillas/hijo/pj-template.yml" \
   && ok "el caller escucha el evento pj-template-sync" || mal "el caller escucha otro evento"

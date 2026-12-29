@@ -1,4 +1,4 @@
-# Lo manda robert-flo/pj-template-arch (plantillas/hijo/workflows/update-upstream.yml); no lo
+# Lo manda robert-flo/template-arch (plantillas/hijo/workflows/update-upstream.yml); no lo
 # edites en el hijo: ./pa lo regenera con la fuente y el pkgname de paquete.yml.
 # T3 (issue #11): ciclo completo: check + update + build + install-test + artifact + commit.
 # El cron 25 6 * * * publica automáticamente si encontró un cambio. El workflow_dispatch NO

@@ -1,4 +1,4 @@
-# Lo manda robert-flo/pj-template-arch (plantillas/hijo/pj-template.yml); no lo edites en el hijo.
+# Lo manda robert-flo/template-arch (plantillas/hijo/pj-template.yml); no lo edites en el hijo.
 # - pull_request / push: `./pa check` (trae pj-template-arch al SHA de template_ref y verifica todo).
 # - schedule / workflow_dispatch / repository_dispatch (pj-template-sync): job sync — sube
 #   template_ref al SHA del payload (o a main) por PR; el PR corre el check de arriba.
@@ -26,7 +26,7 @@ jobs:
           PJ_TEMPLATE_TOKEN: ${{ secrets.PJ_TEMPLATE_TOKEN }}
   sync:
     if: github.event_name != 'pull_request' && github.event_name != 'push'
-    uses: robert-flo/pj-template-arch/.github/workflows/pj-sync.yml@main
+    uses: robert-flo/template-arch/.github/workflows/pj-sync.yml@main
     with:
       template_ref: ${{ github.event.client_payload.template_ref || 'main' }}
     secrets:

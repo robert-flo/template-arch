@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pa — arranque de un hijo -arch de robert-flo/pj-template-arch (modo dependencia).
+# pa — arranque de un hijo -arch de robert-flo/template-arch (modo dependencia).
 # Lo manda pj-template-arch (plantillas/hijo/pa); no lo edites en el hijo.
 #   ./pa            trae pj-template-arch al SHA de `template_ref` (paquete.yml) en .pa/tpl y
 #                   genera Makefile, scripts/, .gitignore y los workflows. Corrélo después de
@@ -15,7 +15,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 raiz="$PWD"
-repo="robert-flo/pj-template-arch"
+repo="robert-flo/template-arch"
 tpl="${PJ_TEMPLATE_DIR:-$raiz/.pa/tpl}"
 
 morir() { echo "pa: $*" >&2; exit 1; }

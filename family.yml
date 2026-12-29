@@ -7,7 +7,7 @@
 hijos:
   - repo: robert-flo/pj-domina-rf-git-setup-arch
     activo: true
-  - repo: robert-flo/ravn-trio-arch
+  - repo: robert-flo/aur-trio-arch
     activo: true
   - repo: robert-flo/ravn-git-bare-clone-arch
     activo: true

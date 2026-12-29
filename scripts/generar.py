@@ -13,7 +13,7 @@ TPL = pathlib.Path(__file__).resolve().parent.parent
 RAIZ = pathlib.Path(os.environ.get("PJ_RAIZ") or TPL).resolve()
 MANIFIESTO = RAIZ / ".pa/generados.txt"
 # Nombres reservados: el molde (paquete.yml de ejemplo de nuevo-hijo) y la propia plantilla.
-MOLDES = ("molde", "pj-template-arch")
+MOLDES = ("molde", "pj-template-arch", "template-arch")
 
 # Origen en plantillas/hijo → destino en el hijo. Espeja template-paths.txt.
 GENERADOS = [

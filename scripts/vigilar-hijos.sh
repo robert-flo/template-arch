@@ -8,7 +8,7 @@
 # $GITHUB_STEP_SUMMARY y abre, actualiza o cierra el issue único «hijos sin registrar o sin
 # secret» (título exacto) con $ISSUES_TOKEN si está, si no con el mismo token de la API.
 # No crea secretos ni toca settings del repo: los valores los carga Roberto a mano
-# (runbook pj-template/docs/runbook-secrets-empaquetado-arch.md).
+# (runbook template/docs/runbook-secrets-empaquetado-arch.md).
 # Uso: bash scripts/vigilar-hijos.sh   (en el repo, GITHUB_REPOSITORY lo pone el workflow)
 set -euo pipefail
 T="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -76,7 +76,7 @@ done <<<"$familia"
 
 solo_repos="$(printf '%s\n' "$familia" | cut -f1)"
 mapfile -t arch_repos < <(api "/user/repos?per_page=100&affiliation=owner" --paginate --jq '.[].name' 2>/dev/null \
-  | grep -- '-arch$' | grep -vx pj-template-arch || true)
+  | grep -- '-arch$' | grep -vxE 'template-arch|pj-template-arch' || true)
 for r in "${arch_repos[@]}"; do
   grep -qx "robert-flo/$r" <<<"$solo_repos" \
     || problemas+="- [ ] \`robert-flo/$r\` es un repo -arch que no está en family.yml"$'\n'
